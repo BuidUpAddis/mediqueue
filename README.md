@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MediQueue Rwanda
 
-## Getting Started
+Real-time healthcare service availability platform for clinics and hospitals in Kigali. Mobile-friendly, no patient login required.
 
-First, run the development server:
+## Features
+
+### Patient Portal (public)
+- Search facilities by name, district, or service type
+- Filter by district, service category, open now, low wait
+- Location-aware sorting (browser geolocation)
+- Facility detail pages with live status, physicians, lab tests, maps links
+- Compare up to 3 facilities side-by-side
+- Report stale data (anonymous)
+
+### Facility Staff Dashboard
+- Login with facility code + PIN
+- One-tap service status toggles (open / limited / closed)
+- Queue increment/decrement with auto wait-time calculation
+- Physician on-duty toggles
+- Lab test availability checklist
+- Pause updates during shift handover
+
+### Facility Admin Panel
+- Staff management and analytics overview
+- Feedback inbox for patient-reported data issues
+- Profile and subscription view
+
+### Super Admin Panel
+- Platform-wide stats (facilities, queries, MRR, data freshness)
+- Facility onboarding and status management
+- Global configuration
+
+## Tech Stack
+
+- **Frontend:** Next.js 16, React 19, Tailwind CSS 4 (PWA-ready)
+- **Backend:** Next.js API routes
+- **Database:** PostgreSQL + Prisma ORM
+- **Auth:** JWT (HTTP-only cookies) for staff/admin only
+- **Real-time:** Server-Sent Events (SSE)
+
+## Quick Start
+
+### 1. Start PostgreSQL (Docker)
+
+```bash
+npm run docker:up
+```
+
+### 2. Configure environment
+
+```bash
+cp .env.example .env
+```
+
+### 3. Install & migrate
+
+```bash
+npm install
+npm run db:push
+npm run db:seed
+```
+
+### 4. Run development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo access (passwordless)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All portal logins use **magic links** — no passwords during the pilot.
 
-## Learn More
+1. Open [http://localhost:3000/login](http://localhost:3000/login)
+2. Tap any profile card to sign in instantly
+3. Or copy a link to share with your team
 
-To learn more about Next.js, take a look at the following resources:
+Role-specific pages: `/staff/login`, `/admin/login`, `/super/login`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/
+    page.tsx                 # Patient search home
+    facilities/[slug]/       # Facility detail
+    compare/                 # Side-by-side compare
+    staff/                   # Staff quick-update dashboard
+    admin/                   # Facility admin panel
+    super/                   # Super admin panel
+    api/                     # REST API routes
+  components/                # UI components
+  lib/                       # Auth, Prisma, utilities
+prisma/
+  schema.prisma              # Database schema
+  seed.ts                    # Sample Kigali facilities
+```
 
-## Deploy on Vercel
+## Roadmap (from spec)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [ ] Kinyarwanda localisation (phase 2)
+- [ ] MTN MoMo / Airtel Money subscription payments
+- [ ] Twilio SMS OTP and stale-data reminders
+- [ ] Google Maps embed
+- [ ] Redis cache layer
+- [ ] Playwright E2E tests
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+Private — MediQueue Rwanda

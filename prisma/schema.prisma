@@ -1,0 +1,266 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum UserRole {
+  STAFF
+  FACILITY_ADMIN
+  SUPER_ADMIN
+}
+
+enum StaffRole {
+  DATA_UPDATER
+  ADMIN
+}
+
+enum FacilityType {
+  CLINIC
+  HOSPITAL
+  SPECIALIST_CENTER
+}
+
+enum FacilityStatus {
+  PENDING
+  ACTIVE
+  BLOCKED
+}
+
+enum SubscriptionPlan {
+  FREE
+  PREMIUM
+}
+
+enum ServiceCategory {
+  PHYSICIAN
+  LAB
+  IMAGING
+  FERTILITY
+  DIALYSIS
+  APPOINTMENT
+}
+
+enum ServiceStatus {
+  OPEN
+  LIMITED
+  CLOSED
+}
+
+enum UtilisationLevel {
+  LOW
+  MODERATE
+  HIGH
+  FULL
+}
+
+enum AppointmentSlotStatus {
+  AVAILABLE
+  LIMITED
+  FULL
+}
+
+enum DataIssueStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+}
+
+model User {
+  id             String     @id @default(cuid())
+  email          String?    @unique
+  name           String
+  role           UserRole
+  staffRole      StaffRole?
+  facilityId     String?
+  facility       Facility?  @relation(fields: [facilityId], references: [id])
+  passwordHash   String?
+  pinHash        String?
+  isActive       Boolean    @default(true)
+  lastLoginAt    DateTime?
+  lastUpdateAt   DateTime?
+  activeSession  String?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  auditLogs      AuditLog[]
+  resolvedIssues DataIssue[] @relation("ResolvedBy")
+}
+
+model Facility {
+  id                  String    @id @default(cuid())
+  name                String
+  slug                String    @unique
+  type                FacilityType
+  district            String
+  address             String
+  phone               String?
+  whatsapp            String?
+  email               String?
+  latitude            Float?
+  longitude           Float?
+  logoUrl             String?
+  hours               String?
+  specialties         String           @default("[]")
+  status              FacilityStatus   @default(PENDING)
+  plan                SubscriptionPlan @default(FREE)
+  facilityCode        String           @unique
+  avgServiceMinutes   Int              @default(15)
+  updatesPausedUntil  DateTime?
+  lastDataUpdateAt    DateTime?
+  profileComplete     Boolean          @default(false)
+  firstUpdatePosted   Boolean          @default(false)
+  staffAdded          Boolean          @default(false)
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  users               User[]
+  physicians          Physician[]
+  services            FacilityService[]
+  labItems            FacilityLabItem[]
+  queue               QueueStatus?
+  appointment         AppointmentAvailability?
+  dataIssues          DataIssue[]
+  searchEvents        SearchEvent[]
+  reminderLogs        ReminderLog[]
+  bookings            Booking[]
+}
+
+model Physician {
+  id         String   @id @default(cuid())
+  facilityId String
+  facility   Facility @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  name       String
+  specialty  String
+  isOnDuty   Boolean  @default(false)
+  schedule   String?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  bookings   Booking[]
+}
+
+model FacilityService {
+  id              String          @id @default(cuid())
+  facilityId      String
+  facility        Facility        @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  category        ServiceCategory
+  status          ServiceStatus   @default(OPEN)
+  waitMinutes     Int?
+  notes           String?
+  turnaroundHours Int?
+  updatedAt       DateTime        @updatedAt
+
+  @@unique([facilityId, category])
+}
+
+model FacilityLabItem {
+  id         String   @id @default(cuid())
+  facilityId String
+  facility   Facility @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  testName   String
+  available  Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+
+  @@unique([facilityId, testName])
+}
+
+model QueueStatus {
+  id            String           @id @default(cuid())
+  facilityId    String           @unique
+  facility      Facility         @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  queueCount    Int              @default(0)
+  estimatedWait Int              @default(0)
+  utilisation   UtilisationLevel @default(LOW)
+  updatedAt     DateTime         @updatedAt
+}
+
+model AppointmentAvailability {
+  id              String                @id @default(cuid())
+  facilityId      String                @unique
+  facility        Facility              @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  status          AppointmentSlotStatus @default(AVAILABLE)
+  nextAvailableAt DateTime?
+  openSlots       Int?
+  updatedAt       DateTime              @updatedAt
+}
+
+model DataIssue {
+  id           String          @id @default(cuid())
+  facilityId   String
+  facility     Facility        @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  description  String?
+  status       DataIssueStatus @default(OPEN)
+  resolvedById String?
+  resolvedBy   User?           @relation("ResolvedBy", fields: [resolvedById], references: [id])
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
+
+model SearchEvent {
+  id         String           @id @default(cuid())
+  facilityId String?
+  facility   Facility?        @relation(fields: [facilityId], references: [id], onDelete: SetNull)
+  district   String?
+  category   ServiceCategory?
+  createdAt  DateTime         @default(now())
+}
+
+model PlatformConfig {
+  id                    String   @id @default("global")
+  staleDataThresholdHrs Int      @default(6)
+  reminderFrequencyHrs  Int      @default(4)
+  premiumPriceRwf       Int      @default(50000)
+  faqUrl                String?
+  privacyUrl            String?
+  termsUrl              String?
+  smsSenderId           String?
+  updatedAt             DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  action    String
+  details   String?
+  createdAt DateTime @default(now())
+}
+
+model ReminderLog {
+  id         String   @id @default(cuid())
+  facilityId String
+  facility   Facility @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  channel    String
+  message    String
+  sentAt     DateTime @default(now())
+}
+
+model Booking {
+  id            String          @id @default(cuid())
+  reference     String          @unique
+  facilityId    String
+  facility      Facility        @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  physicianId   String?
+  physician     Physician?      @relation(fields: [physicianId], references: [id], onDelete: SetNull)
+  patientName   String
+  patientPhone  String
+  patientEmail  String?
+  category      ServiceCategory @default(PHYSICIAN)
+  scheduledAt   DateTime
+  status        BookingStatus   @default(PENDING)
+  notes         String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([facilityId, scheduledAt])
+  @@index([reference])
+}

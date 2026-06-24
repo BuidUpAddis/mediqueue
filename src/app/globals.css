@@ -1,26 +1,268 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --mq-surface: #f8fafc;
+  --mq-ink: #0f172a;
+  --mq-primary: #2563eb;
+  --mq-primary-dark: #1d4ed8;
+  --mq-primary-soft: #dbeafe;
+  --mq-heal: #3b82f6;
+  --mq-heal-soft: #eff6ff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--mq-surface);
+  --color-foreground: var(--mq-ink);
+  --color-mq-primary: var(--mq-primary);
+  --color-mq-primary-dark: var(--mq-primary-dark);
+  --color-mq-primary-soft: var(--mq-primary-soft);
+  --color-mq-heal: var(--mq-heal);
+  --color-mq-heal-soft: var(--mq-heal-soft);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--mq-surface);
+  color: var(--mq-ink);
+}
+
+.mq-gradient-btn {
+  background: var(--mq-primary);
+  color: white;
+  transition: background 0.2s;
+}
+
+.mq-gradient-btn:hover {
+  background: var(--mq-primary-dark);
+}
+
+.mq-gradient-text {
+  color: var(--mq-primary-dark);
+}
+
+.page-shell {
+  background:
+    radial-gradient(ellipse 90% 40% at 50% -5%, rgba(37, 99, 235, 0.06), transparent 55%),
+    var(--mq-surface);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.medical-card {
+  border: 1px solid #e2e8f0;
+  background: white;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.hero-panel {
+  background: linear-gradient(155deg, #1e3a8a 0%, #2563eb 55%, #1d4ed8 100%);
+}
+
+.hero-headline-accent {
+  background: linear-gradient(90deg, #dbeafe, #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.facility-hero {
+  background: linear-gradient(155deg, #1e3a8a 0%, #2563eb 55%, #1d4ed8 100%);
+  box-shadow: 0 20px 40px rgba(30, 58, 138, 0.2);
+}
+
+.facility-stat-tile {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.facility-section-card {
+  border: 1px solid #e2e8f0;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.facility-service-card {
+  border: 1px solid #e2e8f0;
+  background: white;
+  border-radius: 0.875rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.facility-service-card:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+}
+
+.facility-sidebar-card {
+  border: 1px solid #e2e8f0;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.facility-nav-pill {
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #475569;
+  transition: all 0.2s;
+}
+
+.facility-nav-pill:hover {
+  border-color: #93c5fd;
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.facility-physician-card {
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 0.875rem;
+}
+
+.facility-booking-shell {
+  border: 1px solid #bfdbfe;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 40%);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.1);
+  overflow: visible;
+}
+
+.booking-date-popover-header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #3b82f6 100%);
+}
+
+.booking-date-popover {
+  animation: booking-date-pop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes booking-date-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.booking-date-cell:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-date-popover {
+    animation: none;
+  }
+
+  .booking-date-cell:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+.auth-slide-up {
+  animation: slide-up 0.4s ease-out both;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-shimmer {
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 0%,
+    #e2e8f0 50%,
+    #f1f5f9 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.card-lift {
+  transition: box-shadow 0.2s ease;
+}
+
+.card-lift:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.filter-select {
+  border-radius: 0.5rem;
+  border: 1px solid #e2e8f0;
+  background: white;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.compare-hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #3b82f6 100%);
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.2);
+}
+
+.compare-insight-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #dbeafe;
+}
+
+.compare-insight-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.compare-facility-card {
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+.compare-matrix tbody tr:hover {
+  background: rgba(248, 250, 252, 0.8);
+}
+
+.staff-hero {
+  background: linear-gradient(155deg, #1e3a8a 0%, #2563eb 55%, #1d4ed8 100%);
+  box-shadow: 0 16px 40px rgba(30, 58, 138, 0.18);
+}
+
+.staff-queue-btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.staff-queue-btn:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .staff-queue-btn:active {
+    transform: none;
+  }
+}
+
+.landing-feature-card {
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.landing-feature-card:hover {
+  border-color: #bfdbfe;
+}
+
+.landing-featured-card {
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.1);
 }
