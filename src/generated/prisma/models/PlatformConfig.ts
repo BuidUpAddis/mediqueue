@@ -1156,6 +1156,7 @@ export type PlatformConfigCreateManyArgs<ExtArgs extends runtime.Types.Extension
    * The data used to create many PlatformConfigs.
    */
   data: Prisma.PlatformConfigCreateManyInput | Prisma.PlatformConfigCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1174,6 +1175,7 @@ export type PlatformConfigCreateManyAndReturnArgs<ExtArgs extends runtime.Types.
    * The data used to create many PlatformConfigs.
    */
   data: Prisma.PlatformConfigCreateManyInput | Prisma.PlatformConfigCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

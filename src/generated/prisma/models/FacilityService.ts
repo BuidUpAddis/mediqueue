@@ -524,6 +524,7 @@ export type FacilityServiceCreateOrConnectWithoutFacilityInput = {
 
 export type FacilityServiceCreateManyFacilityInputEnvelope = {
   data: Prisma.FacilityServiceCreateManyFacilityInput | Prisma.FacilityServiceCreateManyFacilityInput[]
+  skipDuplicates?: boolean
 }
 
 export type FacilityServiceUpsertWithWhereUniqueWithoutFacilityInput = {
@@ -1336,6 +1337,7 @@ export type FacilityServiceCreateManyArgs<ExtArgs extends runtime.Types.Extensio
    * The data used to create many FacilityServices.
    */
   data: Prisma.FacilityServiceCreateManyInput | Prisma.FacilityServiceCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1354,6 +1356,7 @@ export type FacilityServiceCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    * The data used to create many FacilityServices.
    */
   data: Prisma.FacilityServiceCreateManyInput | Prisma.FacilityServiceCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

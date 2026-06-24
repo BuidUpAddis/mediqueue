@@ -476,6 +476,7 @@ export type DataIssueCreateOrConnectWithoutResolvedByInput = {
 
 export type DataIssueCreateManyResolvedByInputEnvelope = {
   data: Prisma.DataIssueCreateManyResolvedByInput | Prisma.DataIssueCreateManyResolvedByInput[]
+  skipDuplicates?: boolean
 }
 
 export type DataIssueUpsertWithWhereUniqueWithoutResolvedByInput = {
@@ -532,6 +533,7 @@ export type DataIssueCreateOrConnectWithoutFacilityInput = {
 
 export type DataIssueCreateManyFacilityInputEnvelope = {
   data: Prisma.DataIssueCreateManyFacilityInput | Prisma.DataIssueCreateManyFacilityInput[]
+  skipDuplicates?: boolean
 }
 
 export type DataIssueUpsertWithWhereUniqueWithoutFacilityInput = {
@@ -1364,6 +1366,7 @@ export type DataIssueCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * The data used to create many DataIssues.
    */
   data: Prisma.DataIssueCreateManyInput | Prisma.DataIssueCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1382,6 +1385,7 @@ export type DataIssueCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * The data used to create many DataIssues.
    */
   data: Prisma.DataIssueCreateManyInput | Prisma.DataIssueCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

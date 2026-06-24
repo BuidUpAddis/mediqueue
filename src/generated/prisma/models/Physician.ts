@@ -482,6 +482,7 @@ export type PhysicianCreateOrConnectWithoutFacilityInput = {
 
 export type PhysicianCreateManyFacilityInputEnvelope = {
   data: Prisma.PhysicianCreateManyFacilityInput | Prisma.PhysicianCreateManyFacilityInput[]
+  skipDuplicates?: boolean
 }
 
 export type PhysicianUpsertWithWhereUniqueWithoutFacilityInput = {
@@ -1391,6 +1392,7 @@ export type PhysicianCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * The data used to create many Physicians.
    */
   data: Prisma.PhysicianCreateManyInput | Prisma.PhysicianCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1409,6 +1411,7 @@ export type PhysicianCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * The data used to create many Physicians.
    */
   data: Prisma.PhysicianCreateManyInput | Prisma.PhysicianCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

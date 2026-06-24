@@ -1196,6 +1196,7 @@ export type QueueStatusCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * The data used to create many QueueStatuses.
    */
   data: Prisma.QueueStatusCreateManyInput | Prisma.QueueStatusCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1214,6 +1215,7 @@ export type QueueStatusCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * The data used to create many QueueStatuses.
    */
   data: Prisma.QueueStatusCreateManyInput | Prisma.QueueStatusCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

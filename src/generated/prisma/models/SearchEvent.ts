@@ -384,6 +384,7 @@ export type SearchEventCreateOrConnectWithoutFacilityInput = {
 
 export type SearchEventCreateManyFacilityInputEnvelope = {
   data: Prisma.SearchEventCreateManyFacilityInput | Prisma.SearchEventCreateManyFacilityInput[]
+  skipDuplicates?: boolean
 }
 
 export type SearchEventUpsertWithWhereUniqueWithoutFacilityInput = {
@@ -1163,6 +1164,7 @@ export type SearchEventCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * The data used to create many SearchEvents.
    */
   data: Prisma.SearchEventCreateManyInput | Prisma.SearchEventCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1181,6 +1183,7 @@ export type SearchEventCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * The data used to create many SearchEvents.
    */
   data: Prisma.SearchEventCreateManyInput | Prisma.SearchEventCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

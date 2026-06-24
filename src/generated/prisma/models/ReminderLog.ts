@@ -380,6 +380,7 @@ export type ReminderLogCreateOrConnectWithoutFacilityInput = {
 
 export type ReminderLogCreateManyFacilityInputEnvelope = {
   data: Prisma.ReminderLogCreateManyFacilityInput | Prisma.ReminderLogCreateManyFacilityInput[]
+  skipDuplicates?: boolean
 }
 
 export type ReminderLogUpsertWithWhereUniqueWithoutFacilityInput = {
@@ -1159,6 +1160,7 @@ export type ReminderLogCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * The data used to create many ReminderLogs.
    */
   data: Prisma.ReminderLogCreateManyInput | Prisma.ReminderLogCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1177,6 +1179,7 @@ export type ReminderLogCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * The data used to create many ReminderLogs.
    */
   data: Prisma.ReminderLogCreateManyInput | Prisma.ReminderLogCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

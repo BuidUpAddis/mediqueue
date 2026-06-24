@@ -1190,6 +1190,7 @@ export type AppointmentAvailabilityCreateManyArgs<ExtArgs extends runtime.Types.
    * The data used to create many AppointmentAvailabilities.
    */
   data: Prisma.AppointmentAvailabilityCreateManyInput | Prisma.AppointmentAvailabilityCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1208,6 +1209,7 @@ export type AppointmentAvailabilityCreateManyAndReturnArgs<ExtArgs extends runti
    * The data used to create many AppointmentAvailabilities.
    */
   data: Prisma.AppointmentAvailabilityCreateManyInput | Prisma.AppointmentAvailabilityCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

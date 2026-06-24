@@ -386,6 +386,7 @@ export type FacilityLabItemCreateOrConnectWithoutFacilityInput = {
 
 export type FacilityLabItemCreateManyFacilityInputEnvelope = {
   data: Prisma.FacilityLabItemCreateManyFacilityInput | Prisma.FacilityLabItemCreateManyFacilityInput[]
+  skipDuplicates?: boolean
 }
 
 export type FacilityLabItemUpsertWithWhereUniqueWithoutFacilityInput = {
@@ -1165,6 +1166,7 @@ export type FacilityLabItemCreateManyArgs<ExtArgs extends runtime.Types.Extensio
    * The data used to create many FacilityLabItems.
    */
   data: Prisma.FacilityLabItemCreateManyInput | Prisma.FacilityLabItemCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1183,6 +1185,7 @@ export type FacilityLabItemCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    * The data used to create many FacilityLabItems.
    */
   data: Prisma.FacilityLabItemCreateManyInput | Prisma.FacilityLabItemCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */
